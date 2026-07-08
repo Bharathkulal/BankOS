@@ -9,12 +9,12 @@ const securityFeatures = [
     description: 'RS256-signed access tokens with 15-minute expiry and cryptographically secure refresh token rotation. Zero-trust architecture enforced at every API boundary.',
     badge: 'RFC 7519',
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
       </svg>
     ),
     colSpan: 'md:col-span-2',
-    large: true,
+    iconColor: 'text-[#3B82F6]',
   },
   {
     id: 'encryption',
@@ -22,14 +22,13 @@ const securityFeatures = [
     description: 'End-to-end encryption for all data at rest and in transit using AES-256-GCM.',
     badge: 'FIPS 140-2',
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        <circle cx="12" cy="16" r="1" fill="currentColor"/>
       </svg>
     ),
     colSpan: 'md:col-span-1',
-    large: false,
+    iconColor: 'text-amber-500',
   },
   {
     id: 'rbac',
@@ -37,14 +36,13 @@ const securityFeatures = [
     description: 'Granular role-based access with permission inheritance.',
     badge: 'NIST SP 800-53',
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M20 21a8 8 0 1 0-16 0"/>
-        <path d="M18 14l2 2 4-4" strokeWidth="2"/>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
       </svg>
     ),
     colSpan: 'md:col-span-1',
-    large: false,
+    iconColor: 'text-[#3B82F6]',
   },
   {
     id: 'audit',
@@ -52,15 +50,13 @@ const securityFeatures = [
     description: 'Tamper-proof audit trail for every action.',
     badge: 'SOC 2 Type II',
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
         <polyline points="14 2 14 8 20 8"/>
-        <line x1="16" y1="13" x2="8" y2="13"/>
-        <line x1="16" y1="17" x2="8" y2="17"/>
       </svg>
     ),
     colSpan: 'md:col-span-1',
-    large: false,
+    iconColor: 'text-amber-500',
   },
   {
     id: 'validation',
@@ -68,26 +64,12 @@ const securityFeatures = [
     description: 'Schema-level validation with Zod preventing injection attacks.',
     badge: 'OWASP Top 10',
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <polyline points="20 6 9 17 4 12"/>
       </svg>
     ),
     colSpan: 'md:col-span-1',
-    large: false,
-  },
-  {
-    id: 'rate-limiting',
-    title: 'Rate Limiting & DDoS Prevention',
-    description: 'Cloudflare security boundaries and Express middleware rate limiting protecting endpoints from brute force attempts and high-velocity DDoS traffic.',
-    badge: '100% Uptime Guarantee',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="12" cy="12" r="10"/>
-        <polyline points="12 6 12 12 16 14"/>
-      </svg>
-    ),
-    colSpan: 'md:col-span-3',
-    large: false,
+    iconColor: 'text-[#3B82F6]',
   },
 ];
 
@@ -127,52 +109,106 @@ export default function SecuritySection() {
   }, []);
 
   return (
-    <section id="security" ref={sectionRef} className="py-20 bg-slate-950 relative overflow-hidden dark">
+    <section id="security" ref={sectionRef} className="py-24 bg-[#030712] relative overflow-hidden dark">
       {/* Light glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full opacity-10 blur-[120px] pointer-events-none" style={{ background: 'radial-gradient(circle, var(--color-primary) 0%, transparent 70%)' }} />
-      <div className="absolute inset-0 dot-grid-bg-dark opacity-10 pointer-events-none" />
+      <div className="absolute top-[10%] left-[-10%] w-[500px] h-[500px] rounded-full opacity-20 blur-[120px] pointer-events-none" style={{ background: 'radial-gradient(circle, #1e3a8a 0%, transparent 70%)' }} />
+      <div className="absolute top-1/3 right-[-10%] w-[500px] h-[500px] rounded-full opacity-10 blur-[120px] pointer-events-none" style={{ background: 'radial-gradient(circle, #1e3b8a 0%, transparent 70%)' }} />
+      <div className="absolute inset-0 dot-grid-bg-dark opacity-20 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
         {/* Header */}
-        <div className="mb-16 reveal-init">
-          <p className="section-label text-slate-500 mb-4">03 / Built-in Security</p>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2 className="font-display font-bold text-section-title text-slate-100 max-w-lg">
-              Security is not a feature.{' '}
-              <span className="gradient-text-cobalt">It's the foundation.</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 reveal-init">
+          <div className="lg:col-span-7">
+            <h2 className="font-serif font-medium text-white mb-0" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.1 }}>
+              Security is not a<br />
+              feature. <span className="gradient-text-gold font-serif">It's the foundation.</span>
             </h2>
-            <p className="text-slate-400 text-base leading-relaxed max-w-sm">
-              BankOS uses multiple layers of state-of-the-art security checks to safeguard operations at every level.
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-slate-400 text-base leading-relaxed max-w-md">
+              Every layer of BankOS is designed with financial-grade security standards — from the database to the browser.
             </p>
+          </div>
+        </div>
+
+        {/* Center Radar Shield Animation */}
+        <div className="flex justify-center items-center mb-16 reveal-init">
+          <div className="relative w-32 h-32 flex items-center justify-center">
+            {/* Outer dotted circle */}
+            <div className="absolute inset-0 rounded-full border border-dashed border-slate-700/60 animate-[spin_40s_linear_infinite]" />
+            {/* Middle solid circle */}
+            <div className="absolute inset-3 rounded-full border border-slate-800 flex items-center justify-center">
+              {/* Inner circle */}
+              <div className="absolute inset-3 rounded-full border border-slate-700/40 flex items-center justify-center bg-slate-950">
+                {/* Shield Icon */}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 11 11 13 15 9" stroke="#10B981" strokeWidth="2.5" />
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bento Grid */}
         <div
           ref={groupRef}
-          className="spotlight-group-light grid grid-cols-1 md:grid-cols-3 gap-4"
+          className="spotlight-group-light grid grid-cols-1 md:grid-cols-3 gap-4 mb-4"
         >
           {securityFeatures.map((feat) => (
             <div
               key={feat.id}
-              className={`spotlight-card-light rounded-2xl p-6 bg-slate-900/40 border border-slate-800 reveal-init card-hover-lift flex flex-col justify-between ${feat.colSpan} ${feat.large ? 'min-h-[250px]' : ''}`}
+              className={`spotlight-card-light rounded-2xl p-6 bg-[#090d16]/60 border border-slate-900 reveal-init card-hover-lift flex flex-col justify-between ${feat.colSpan}`}
             >
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-6">
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center bg-slate-800/80 text-blue-500 border border-slate-700"
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center bg-slate-900/80 ${feat.iconColor} border border-slate-800`}
                   >
                     {feat.icon}
                   </div>
-                  <span className="text-xs font-mono text-slate-500 px-2.5 py-1 rounded-full bg-slate-800/30 border border-slate-800">
+                  <span className="text-[10px] font-mono text-slate-500 px-2.5 py-0.5 rounded-full bg-slate-900/30 border border-slate-800">
                     {feat.badge}
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-xl text-slate-100 mb-2">{feat.title}</h3>
+                <h3 className="font-display font-semibold text-lg text-slate-100 mb-2">{feat.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{feat.description}</p>
               </div>
             </div>
           ))}
+
+          {/* Row 3: Rate Limiting & DDoS Protection (Full width with stats) */}
+          <div className="spotlight-card-light rounded-2xl p-6 bg-[#090d16]/60 border border-slate-900 reveal-init card-hover-lift md:col-span-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div className="relative z-10 flex-1">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-900/80 text-amber-500 border border-slate-800">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                    </svg>
+                  </div>
+                  <h3 className="font-display font-semibold text-lg text-slate-100">Rate Limiting & DDoS Protection</h3>
+                </div>
+              </div>
+              <p className="text-slate-400 text-sm leading-relaxed max-w-3xl">
+                Adaptive rate limiting with IP-based throttling, distributed request queuing, and automatic threat mitigation at the edge — protecting every endpoint from abuse.
+              </p>
+            </div>
+
+            {/* Stats section */}
+            <div className="relative z-10 flex items-center gap-8 pl-0 md:pl-8 border-t md:border-t-0 md:border-l border-slate-800/80 pt-6 md:pt-0 w-full md:w-auto">
+              <div className="flex-1 md:flex-initial text-center md:text-left">
+                <div className="text-3xl font-bold font-mono text-white">0ms</div>
+                <div className="text-[9px] uppercase tracking-wider text-slate-500 whitespace-nowrap mt-0.5">Threat Response</div>
+              </div>
+              <div className="h-10 w-px bg-slate-800/80 hidden md:block" />
+              <div className="flex-1 md:flex-initial text-center md:text-left">
+                <div className="text-3xl font-bold font-mono text-white">100%</div>
+                <div className="text-[9px] uppercase tracking-wider text-slate-500 whitespace-nowrap mt-0.5">Endpoint Coverage</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
